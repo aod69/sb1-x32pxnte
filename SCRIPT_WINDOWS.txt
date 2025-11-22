@@ -1,0 +1,139 @@
+# ===================================================================
+# SCRIPT POWERSHELL POUR CRÉER LE PROJET
+# ===================================================================
+#
+# INSTRUCTIONS :
+# 1. Copiez tout le contenu de ce fichier
+# 2. Ouvrez Bloc-notes (Notepad)
+# 3. Collez le contenu
+# 4. Enregistrez sous : C:\Users\aodsa\Desktop\setup-project.ps1
+# 5. IMPORTANT : Dans "Type de fichier", choisissez "Tous les fichiers (*.*)"
+# 6. Ouvrez PowerShell en tant qu'Administrateur
+# 7. Exécutez : Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process
+# 8. Puis : cd C:\Users\aodsa\Desktop
+# 9. Puis : .\setup-project.ps1
+#
+# ===================================================================
+
+Write-Host "========================================" -ForegroundColor Cyan
+Write-Host "  CRÉATION DU PROJET GESTION STOCK PRO" -ForegroundColor Cyan
+Write-Host "========================================" -ForegroundColor Cyan
+Write-Host ""
+
+$projectPath = "C:\Users\aodsa\Desktop\gestion-stock-pro"
+
+# Vérifier si le projet existe déjà
+if (Test-Path $projectPath) {
+    $response = Read-Host "Le dossier existe déjà. Voulez-vous le supprimer et recommencer? (oui/non)"
+    if ($response -eq "oui") {
+        Remove-Item -Path $projectPath -Recurse -Force
+        Write-Host "✓ Ancien dossier supprimé" -ForegroundColor Green
+    } else {
+        Write-Host "✗ Abandon de l'installation" -ForegroundColor Red
+        exit
+    }
+}
+
+Write-Host "Création de la structure des dossiers..." -ForegroundColor Yellow
+
+# Créer la structure
+$folders = @(
+    "",
+    "src",
+    "src\components",
+    "src\contexts",
+    "src\hooks",
+    "src\lib",
+    "src\types",
+    "supabase",
+    "supabase\migrations",
+    "supabase\functions",
+    "supabase\functions\create-user"
+)
+
+foreach ($folder in $folders) {
+    $path = Join-Path $projectPath $folder
+    New-Item -ItemType Directory -Path $path -Force | Out-Null
+}
+
+Write-Host "✓ Structure créée avec succès!" -ForegroundColor Green
+Write-Host ""
+Write-Host "========================================" -ForegroundColor Cyan
+Write-Host "  FICHIERS À CRÉER MANUELLEMENT" -ForegroundColor Cyan
+Write-Host "========================================" -ForegroundColor Cyan
+Write-Host ""
+Write-Host "Le script a créé la structure des dossiers." -ForegroundColor Yellow
+Write-Host "Vous devez maintenant créer les fichiers suivants :" -ForegroundColor Yellow
+Write-Host ""
+Write-Host "📁 Racine du projet :" -ForegroundColor Cyan
+Write-Host "   • .env (avec vos clés Supabase)" -ForegroundColor White
+Write-Host "   • .gitignore" -ForegroundColor White
+Write-Host "   • package.json" -ForegroundColor White
+Write-Host "   • index.html" -ForegroundColor White
+Write-Host "   • vite.config.ts" -ForegroundColor White
+Write-Host "   • tailwind.config.js" -ForegroundColor White
+Write-Host "   • postcss.config.js" -ForegroundColor White
+Write-Host "   • tsconfig.json" -ForegroundColor White
+Write-Host "   • tsconfig.app.json" -ForegroundColor White
+Write-Host "   • tsconfig.node.json" -ForegroundColor White
+Write-Host "   • eslint.config.js" -ForegroundColor White
+Write-Host ""
+Write-Host "📁 src/ :" -ForegroundColor Cyan
+Write-Host "   • main.tsx" -ForegroundColor White
+Write-Host "   • App.tsx" -ForegroundColor White
+Write-Host "   • index.css" -ForegroundColor White
+Write-Host "   • vite-env.d.ts" -ForegroundColor White
+Write-Host ""
+Write-Host "📁 src/lib/ :" -ForegroundColor Cyan
+Write-Host "   • supabase.ts" -ForegroundColor White
+Write-Host ""
+Write-Host "📁 src/types/ :" -ForegroundColor Cyan
+Write-Host "   • index.ts" -ForegroundColor White
+Write-Host ""
+Write-Host "📁 src/contexts/ :" -ForegroundColor Cyan
+Write-Host "   • AuthContext.tsx" -ForegroundColor White
+Write-Host ""
+Write-Host "📁 src/hooks/ :" -ForegroundColor Cyan
+Write-Host "   • usePermissions.ts" -ForegroundColor White
+Write-Host ""
+Write-Host "📁 src/components/ :" -ForegroundColor Cyan
+Write-Host "   • Login.tsx" -ForegroundColor White
+Write-Host "   • Layout.tsx" -ForegroundColor White
+Write-Host "   • Dashboard.tsx" -ForegroundColor White
+Write-Host "   • Products.tsx" -ForegroundColor White
+Write-Host "   • Stock.tsx" -ForegroundColor White
+Write-Host "   • Sales.tsx" -ForegroundColor White
+Write-Host "   • Customers.tsx" -ForegroundColor White
+Write-Host "   • Analytics.tsx" -ForegroundColor White
+Write-Host "   • Settings.tsx" -ForegroundColor White
+Write-Host "   • UserManagement.tsx" -ForegroundColor White
+Write-Host "   • ResetPassword.tsx" -ForegroundColor White
+Write-Host ""
+Write-Host "📁 supabase/migrations/ :" -ForegroundColor Cyan
+Write-Host "   • 7 fichiers de migration SQL" -ForegroundColor White
+Write-Host ""
+Write-Host "📁 supabase/functions/create-user/ :" -ForegroundColor Cyan
+Write-Host "   • index.ts" -ForegroundColor White
+Write-Host ""
+Write-Host "========================================" -ForegroundColor Cyan
+Write-Host "  PROCHAINES ÉTAPES" -ForegroundColor Cyan
+Write-Host "========================================" -ForegroundColor Cyan
+Write-Host ""
+Write-Host "1. Copiez tous les fichiers fournis dans les dossiers appropriés" -ForegroundColor Yellow
+Write-Host "2. Créez le fichier .env avec vos clés Supabase" -ForegroundColor Yellow
+Write-Host "3. Dans PowerShell, naviguez vers le projet :" -ForegroundColor Yellow
+Write-Host "   cd $projectPath" -ForegroundColor White
+Write-Host "4. Installez les dépendances :" -ForegroundColor Yellow
+Write-Host "   npm install" -ForegroundColor White
+Write-Host "5. Testez le build :" -ForegroundColor Yellow
+Write-Host "   npm run build" -ForegroundColor White
+Write-Host "6. Initialisez Git et poussez vers GitHub :" -ForegroundColor Yellow
+Write-Host "   git init" -ForegroundColor White
+Write-Host "   git add ." -ForegroundColor White
+Write-Host '   git commit -m "Initial commit"' -ForegroundColor White
+Write-Host "   git branch -M main" -ForegroundColor White
+Write-Host "   git remote add origin https://github.com/aodSaid/gestion-stock-pro.git" -ForegroundColor White
+Write-Host "   git push -u origin main" -ForegroundColor White
+Write-Host ""
+Write-Host "✓ Structure créée à : $projectPath" -ForegroundColor Green
+Write-Host ""
